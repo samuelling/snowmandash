@@ -359,10 +359,10 @@ function throwBall(){
   const bear = P.form === 'bear', water = inWater(P);
   if(bear){
     P.cd = 24; P.swipe = 16; P.swipeId++; SFX.bigThrow();
-    G.balls.push({x:P.x+P.w/2+P.face*36, y:P.y+20, vx:P.face*(water?7.5:10.5), vy:water?0:-1.4, r:15, dmg:2, life:100, big:true});
+    G.balls.push({x:P.x+P.w/2+P.face*36, y:P.y+24, vx:P.face*(water?7.5:10.5), vy:0, r:15, dmg:2, life:100, big:true});
   } else {
     P.cd = 15; P.throwA = 10; SFX.throw();
-    G.balls.push({x:P.x+P.w/2+P.face*20, y:P.y+26, vx:P.face*(water?7:9.6)+P.vx*0.3, vy:water?0:-2.2, r:8, dmg:1, life:90});
+    G.balls.push({x:P.x+P.w/2+P.face*20, y:P.y+40, vx:P.face*(water?7:9.6)+P.vx*0.3, vy:0, r:8, dmg:1, life:90});
   }
 }
 function hurt(srcX){
@@ -642,7 +642,8 @@ function updBoss(){
 function updBalls(){
   for(const s of G.balls){
     const water = waterAt(s.x, s.y);
-    s.vy += water ? 0.015 : (s.big ? 0.12 : 0.16); if(water) s.vx *= 0.99;
+    // snowballs fly dead straight (no arc)
+    if(water) s.vx *= 0.995;
     s.x += s.vx; s.y += s.vy; s.life--;
     if(hardAt(s.x, s.y) || s.life <= 0){ s.dead = true; popFx(s); continue; }
     for(const f of G.L.floes) if(s.x > f.x && s.x < f.x+f.w && s.y > f.y && s.y < f.y+f.h){ s.dead = true; popFx(s); }

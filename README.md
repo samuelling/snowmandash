@@ -14,6 +14,7 @@ There's a water level.
 | Jump / swim up | up-arrow button | Space, ↑, W |
 | Throw | snowball button (hold to keep throwing) | X, F, J, Z or Enter |
 
+- Snowballs fly straight (no arc), at bad-guy height.
 - **Level 1: Snowy Hills.** Spikers, Hoppers and icicle bats. Lanterns are checkpoints. Fall in a hole and you pop back up right before it.
 - **Boss: the Icicle Giant.** The big bear roars and turns you into a bear. Bear throws giant snowballs, swipes its claws, and stomps when it lands from a jump. The Giant throws ice shards and stomps to make icicles fall (watch for their shadows).
 - **Level 2: Frozen Lake.** Hop across bobbing ice floes or swim (tap jump to swim up, tap at the surface to leap out). Icicle fish jump out of the water, spiky puffers swim after you.
